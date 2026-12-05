@@ -1,7 +1,7 @@
 /* 여기에 내 캐릭터 대사를 넣으면 돼. 지금 있는 건 예시야.
    callsign: 화자 이름, color: 화자 색, kind:"noise" 를 붙이면 붉은 잡음 표시 */
 const CALLSIGNS = {
-  "Iscariotes1 Idris":{color:"#7fd8e8", img:"portraits/Idris.jpg},
+  "Iscariotes1 Idris":{color:"#7fd8e8", img:"portraits/Idris.jpg"},
   "Spear1 Eos":{color:"#7fd8e8", img:"portraits/eos.jpg"},
   "Yuri":{color:"#7fd8e8"},
   "RAIN1 BadDream":{color:"#FF0000"},
