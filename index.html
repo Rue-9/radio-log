@@ -48,13 +48,16 @@ button.c:hover{background:rgba(127,216,232,.12)}
 .chip{all:unset;cursor:pointer;font-size:.78rem;padding:2px 10px;border:1px solid var(--line);color:var(--dim)}
 .chip.on{color:var(--bg);background:var(--col,var(--hud));border-color:var(--col,var(--hud))}
 .lines{display:flex;flex-direction:column;gap:10px;min-height:260px}
-.ln{display:grid;grid-template-columns:110px 1fr;gap:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.ln{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.ln.nopt{grid-template-columns:1fr}
+.pt{width:64px;height:auto;aspect-ratio:1121/1631;object-fit:cover;object-position:center top;border:1px solid var(--col);background:#06101a;display:block}
+.pt.ph{display:grid;place-items:center;color:var(--col);font-size:1.5rem}
 .ln time{color:var(--dim);font-size:.8rem;padding-top:2px}
-.ln b{font-weight:500;color:var(--col);font-size:.88rem}
+.ln b{display:block;font-weight:500;color:var(--col);font-size:.88rem;margin-bottom:2px}
 .ln p{margin:0;max-width:60ch}
 .ln.cur p::after{content:"▌";color:var(--amber);animation:blink .8s steps(2) infinite}
 .ln.noise p{color:var(--alert)}
-@media (max-width:760px){.ln{grid-template-columns:1fr}}
+@media (max-width:760px){.ln{grid-template-columns:48px 1fr}.ln.nopt{grid-template-columns:1fr}.pt{width:48px}.pt.ph{font-size:1.2rem}}
 .empty{color:var(--dim);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -107,6 +110,7 @@ function buildChips(){
     $("chips").appendChild(c);
   });
 }
+function phFix(el){ const d=document.createElement("div"); d.className="pt ph mono"; d.textContent=el.dataset.i; el.replaceWith(d); }
 function renderLines(n, typing){
   const box = $("lines");
   const list = cur.lines.filter(l=>!filter || l.who===filter).slice(0,n);
@@ -115,7 +119,12 @@ function renderLines(n, typing){
     const d = document.createElement("div");
     d.className = "ln" + (l.kind==="noise" ? " noise":"") + (typing && i===list.length-1 ? " cur":"");
     d.style.setProperty("--col", col(l.who));
-    d.innerHTML = `<b class="mono">${l.who}</b><p></p>`;
+    const info = CALLSIGNS[l.who], ini = l.who.charAt(0);
+    if(!info) d.classList.add("nopt");
+    const pt = !info ? "" : info.img
+      ? `<img class="pt" src="${info.img}" alt="" data-i="${ini}" onerror="phFix(this)">`
+      : `<div class="pt ph mono">${ini}</div>`;
+    d.innerHTML = `${pt}<div><b class="mono">${l.who}</b><p></p></div>`;
     d.querySelector("p").textContent = l.text;
     box.appendChild(d);
   });
