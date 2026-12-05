@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무전 로그</title>
+<style>
+:root{
+  --bg:#050a12; --panel:#0a131f; --line:#1c3a4d; --hud:#7fd8e8; --amber:#f2b84b;
+  --alert:#e5675c; --text:#d9e8ec; --dim:#6f8b96;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.6;min-height:100vh;
+  background-image:linear-gradient(rgba(127,216,232,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(127,216,232,.04) 1px,transparent 1px);
+  background-size:48px 48px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.18) 2px 3px)}
+.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:1rem;font-weight:500;color:var(--hud);letter-spacing:.12em}
+.sig{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--dim)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.live .dot{background:var(--amber);animation:blink 1s steps(2) infinite}
+.live{color:var(--amber)}
+@keyframes blink{50%{opacity:.2}}
+main{display:grid;grid-template-columns:260px 1fr;gap:16px;padding:16px 20px;max-width:1100px;margin:0 auto}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);position:relative;padding:14px}
+.box::before,.box::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--hud)}
+.box::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.box::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.side h2,.log h2{margin:0 0 10px;font-size:.85rem;font-weight:500;color:var(--dim)}
+.missions{display:flex;flex-direction:column;gap:6px}
+.m{all:unset;cursor:pointer;padding:8px 10px;border:1px solid transparent;font-size:.92rem;color:var(--text)}
+.m small{display:block;color:var(--dim);font-size:.75rem}
+.m:hover{border-color:var(--line)}
+.m.on{border-color:var(--hud);background:rgba(127,216,232,.08);color:var(--hud)}
+.m:focus-visible,button:focus-visible,.chip:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button.c{background:transparent;color:var(--hud);border:1px solid var(--hud);padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+button.c:hover{background:rgba(127,216,232,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{all:unset;cursor:pointer;font-size:.78rem;padding:2px 10px;border:1px solid var(--line);color:var(--dim)}
+.chip.on{color:var(--bg);background:var(--col,var(--hud));border-color:var(--col,var(--hud))}
+.lines{display:flex;flex-direction:column;gap:10px;min-height:260px}
+.ln{display:grid;grid-template-columns:110px 1fr;gap:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.ln time{color:var(--dim);font-size:.8rem;padding-top:2px}
+.ln b{font-weight:500;color:var(--col);font-size:.88rem}
+.ln p{margin:0;max-width:60ch}
+.ln.cur p::after{content:"▌";color:var(--amber);animation:blink .8s steps(2) infinite}
+.ln.noise p{color:var(--alert)}
+@media (max-width:760px){.ln{grid-template-columns:1fr}}
+.empty{color:var(--dim);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="mono">RADIO LOG</h1>
+  <div class="sig mono" id="sig"><span class="dot"></span><span id="sigtxt">STANDBY</span></div>
+</header>
+<main>
+  <nav class="box side" aria-label="미션 목록">
+    <h2>미션 선택</h2>
+    <div class="missions" id="missions"></div>
+  </nav>
+  <section class="box log" aria-live="polite">
+    <h2 id="title" class="mono"></h2>
+    <div class="ctrl">
+      <button class="c" id="play">교신 재생</button>
+      <button class="c" id="all">전체 보기</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="lines" id="lines"></div>
+  </section>
+</main>
+<script src="data.js"></script>
+<script>
+let cur = MISSIONS[0], filter = null, timer = null, shown = 0, full = true;
+const $ = id => document.getElementById(id);
+const col = w => (CALLSIGNS[w]||{}).color || "#d9e8ec";
+
+function buildMissions(){
+  $("missions").innerHTML = "";
+  MISSIONS.forEach(m=>{
+    const b = document.createElement("button");
+    b.className = "m" + (m.id===cur.id ? " on":"");
+    b.innerHTML = `<span class="mono">${m.name}</span><small>${m.sub}</small>`;
+    b.onclick = ()=>{cur = m; filter = null; stop(); full = true; buildAll();};
+    $("missions").appendChild(b);
+  });
+}
+function buildChips(){
+  $("chips").innerHTML = "";
+  const names = [...new Set(cur.lines.map(l=>l.who))];
+  [null,...names].forEach(n=>{
+    const c = document.createElement("button");
+    c.className = "chip" + (filter===n ? " on":"");
+    c.textContent = n || "전체";
+    if(n) c.style.setProperty("--col", col(n));
+    c.onclick = ()=>{filter = n; stop(); full = true; buildChips(); renderLines(cur.lines.length);};
+    $("chips").appendChild(c);
+  });
+}
+function renderLines(n, typing){
+  const box = $("lines");
+  const list = cur.lines.filter(l=>!filter || l.who===filter).slice(0,n);
+  box.innerHTML = list.length ? "" : '<div class="empty">표시할 대사가 없어.</div>';
+  list.forEach((l,i)=>{
+    const d = document.createElement("div");
+    d.className = "ln" + (l.kind==="noise" ? " noise":"") + (typing && i===list.length-1 ? " cur":"");
+    d.style.setProperty("--col", col(l.who));
+    d.innerHTML = `<b class="mono">${l.who}</b><p></p>`;
+    d.querySelector("p").textContent = l.text;
+    box.appendChild(d);
+  });
+}
+function setSig(on){
+  $("sig").classList.toggle("live", on);
+  $("sigtxt").textContent = on ? "RECEIVING" : "STANDBY";
+  $("play").textContent = on ? "정지" : "교신 재생";
+}
+function stop(){ clearInterval(timer); timer = null; setSig(false); }
+function play(){
+  if(timer){ stop(); return; }
+  const total = cur.lines.filter(l=>!filter || l.who===filter).length;
+  shown = 0; full = false; setSig(true); renderLines(0);
+  timer = setInterval(()=>{
+    shown++;
+    renderLines(shown, true);
+    if(shown >= total){ stop(); renderLines(total); }
+  }, 1600);
+}
+function buildAll(){
+  $("title").textContent = cur.name + " / " + cur.sub;
+  buildMissions(); buildChips(); renderLines(cur.lines.length);
+}
+$("play").onclick = play;
+$("all").onclick = ()=>{ stop(); renderLines(cur.lines.length); };
+buildAll();
+</script>
+</body>
+</html>
