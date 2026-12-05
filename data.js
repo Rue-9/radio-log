@@ -2,7 +2,7 @@
    callsign: 화자 이름, color: 화자 색, kind:"noise" 를 붙이면 붉은 잡음 표시 */
 const CALLSIGNS = {
   "Iscariotes1 Idris":{color:"#7fd8e8"},
-  "Spear1 Eos":{color:"#7fd8e8" img:"portraits/eos.jpg"},
+  "Spear1 Eos":{color:"#7fd8e8", img:"portraits/eos.jpg"},
   "Yuri":{color:"#7fd8e8"},
   "RAIN1 BadDream":{color:"#FF0000"},
   "Omar al-Rashid":{color:"#FF0000"},
@@ -31,7 +31,7 @@ const MISSIONS = [
      
   ]},
   {id:"m02", name:"MISSION ???", sub:"Ocean Depths", lines:[
-    {who:"Sphere1 Eos", text:"헬리오스 원이 추락했다. 방금은..."},
+    {who:"Spear1 Eos", text:"헬리오스 원이 추락했다. 방금은..."},
     {who:"Yuri", text:"분명히 스피어 원씨를 지켜주려던...? 어째서죠!?"},
     {who:"Spear1 Eos", text:"그러게. 그 자의 행동은 언제나 알 수 없군."},
     {who:"Iscariotes1 Idris", text:"..."},
