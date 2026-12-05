@@ -5,7 +5,7 @@ const CALLSIGNS = {
   "Spear1 Eos":{color:"#7fd8e8", img:"portraits/eos.jpg"},
   "Yuri":{color:"#7fd8e8"},
   "RAIN1 BadDream":{color:"#FF0000"},
-  "Omar al-Rashid":{color:"#FF0000"},
+  "Omar al-Rashid":{color:"#FF0000" img:"portraits/Idris.jpg"},
 };
 const MISSIONS = [
  {id:"m01", name:"MISSION ???", sub:"Expeditio Sacra", lines:[
