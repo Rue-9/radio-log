@@ -2,7 +2,7 @@
    callsign: 화자 이름, color: 화자 색, kind:"noise" 를 붙이면 붉은 잡음 표시 */
 const CALLSIGNS = {
   "Iscariotes1 Idris":{color:"#7fd8e8"},
-  "Spear1 Eos":{color:"#7fd8e8"},
+  "Spear1 Eos":{color:"#7fd8e8" img:"portraits/eos.jpg"},
   "Yuri":{color:"#7fd8e8"},
   "RAIN1 BadDream":{color:"#FF0000"},
   "Omar al-Rashid":{color:"#FF0000"},
