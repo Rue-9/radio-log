@@ -22,8 +22,11 @@ const MISSIONS = [
     {who:"RAIN1 BadDream", text:"아,항상 똑같은 말밖에 할줄 모르는구만. 앵무새와 대화하는게 더 유익하겠어."},
     {who:"RAIN1 BadDream", text:"//통신 끊음//"},
     {who:"Iscariotes1 Idris", text:"역시,교전밖에 없는건가..."},
-    {who:"RAIN1 BadDream", text:""},
-    {who:"Iscariotes1 Idris", text:"역시,교전밖에 없는건가..."},
+    {who:"RAIN1 BadDream", text:"여기까진가... 지옥에서 기다리고 있으마."},
+    {who:"Iscariotes1 Idris", text:"이긴...건가?"},
+    {who:"Iscariotes1 Idris", text:"하,하하..."},
+    {who:"Iscariotes1 Idris", text:"분명 죽이고 싶은상대를 죽였는데도 기분이 이상하군..."},
+    {who:"Iscariotes1 Idris", text:"내가...지옥에 갈일은 없어..."},
 
      
   ]},
