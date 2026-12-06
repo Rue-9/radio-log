@@ -2,7 +2,7 @@
    callsign: 화자 이름, color: 화자 색, kind:"noise" 를 붙이면 붉은 잡음 표시 */
 const CALLSIGNS = {
   "Iscariotes1 Idris":{color:"#7fd8e8", img:"portraits/Idris.jpg"},
-  "Spear1 Eos":{color:"#7fd8e8", img:"portraits/eos.jpg"},
+  "Sphere1 Eos":{color:"#7fd8e8", img:"portraits/eos.jpg"},
   "Yuri":{color:"#7fd8e8"},
    "Helios 1":{color:"#FF0000", img:"portraits/Helios.jpg"},
   "RAIN1 BadDream":{color:"#FF0000", img:"portraits/rain.jpg"},
@@ -93,8 +93,8 @@ const MISSIONS = [
       {who:"Helios 1", text:"왕녀. 당신이 사명과 의무를 알고 자리를 지키는 것은 높이 평가한다."},
       {who:"Helios 1", text:"하지만 나는 경험과 통계로 알고 있지."},
       {who:"Helios 1", text:"떠나라. 그 지구력으로는 살아남지 못해."},
-      {who:"Sphere1 Eos", text:"... 수많은 격추와 승리가 당신을 오만하게 만들었나?"}
-      {who:"Sphere1 Eos", text:"난 물러나지 않는다. 물러설 수 없다."}
+      {who:"Sphere1 Eos", text:"... 수많은 격추와 승리가 당신을 오만하게 만들었나?"},
+      {who:"Sphere1 Eos", text:"난 물러나지 않는다. 물러설 수 없다."},
       {who:"Helios 1", text:"그것이 결론이라면 더 이상 굽힐 순 없겠군."},
       {who:"A", text:"전투중 대사"},
       {who:"Yuri", text:"헬리오스 1. 여전히 이해 못하겠어요."},
