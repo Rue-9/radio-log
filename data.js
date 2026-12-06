@@ -4,7 +4,7 @@ const CALLSIGNS = {
   "Iscariotes1 Idris":{color:"#7fd8e8", img:"portraits/Idris.jpg"},
   "Spear1 Eos":{color:"#7fd8e8", img:"portraits/eos.jpg"},
   "Yuri":{color:"#7fd8e8"},
-   "Helios 1":{color:"#FF0000"},
+   "Helios 1":{color:"#FF0000", img:"portraits/Helios.jpg"},
   "RAIN1 BadDream":{color:"#FF0000", img:"portraits/rain.jpg"},
   "Omar al-Rashid":{color:"#FF0000", img:"portraits/Idris.jpg"},
 };
