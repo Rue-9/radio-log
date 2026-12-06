@@ -165,6 +165,7 @@ const MISSIONS = [
     {who:"Yuri", text:"하는수밖에 없나요..."},
     {who:"Spear1 Eos", text:"어쩔 수 없지. 죽여라."},
     {who:"A", text:"전투중대사"},
+     {who:"Omar al-Rashid", text:"(거친 숨소리)"},
     {who:"Yuri", text:"엄청난 기동이네요. 이런걸 제정신으로?"},
     {who:"Spear1 Eos", text:"그렇지 않으니 하는거지."},
     {who:"Omar al-Rashid", text:"하하하핫!아핫!아하하핫!"},
