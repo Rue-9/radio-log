@@ -1,16 +1,16 @@
 /* 여기에 내 캐릭터 대사를 넣으면 돼. 지금 있는 건 예시야.
    callsign: 화자 이름, color: 화자 색, kind:"noise" 를 붙이면 붉은 잡음 표시 */
 const CALLSIGNS = {
-  "Iscariotes1 Idris":{color:"#7fd8e8", img:"portraits/Idris.jpg"},
+  "Iscariotes1 Idris":{color:"#7fd8e8", img:"portraits/iscariotes.jpg"},
    "Spear1 Eos":{color:"#7fd8e8", img:"portraits/eos.jpg"},
   "Sphere1 Eos":{color:"#7fd8e8", img:"portraits/eos.jpg"},
-  "Yuri":{color:"#7fd8e8"},
+  "Yuri":{color:"#7fd8e8", img:"portraits/yuri.jpg"},
    "AWACS":{color:"#7fd8e8"},
    "Spear 편대원":{color:"#7fd8e8"},
    "???":{color:"#FFFFFF"},
    "Helios 1":{color:"#FF0000", img:"portraits/Helios.jpg"},
   "RAIN1 BadDream":{color:"#FF0000", img:"portraits/rain.jpg"},
-  "Omar al-Rashid":{color:"#FF0000", img:"portraits/Idris.jpg"},
+  "Omar al-Rashid":{color:"#FF0000", img:"portraits/iscariotes.jpg"},
 };
 const MISSIONS = [
  {id:"m01", name:"MISSION 24", sub:"Expeditio Sacra", lines:[
