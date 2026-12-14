@@ -416,7 +416,7 @@ const MISSIONS = [
       { who: "Yuri", text: "분명히 스피어 1을 지켜주려던...? 어째서죠!?" },
       { who: "Spear 1 Eos", text: "그러게. 그 자의 행동은 언제나 알 수 없군." },
       { who: "Iscariotes 1 Idris", text: "..." },
-      { who: "Spear1 Eos", text: "복귀하지. 이드리스?" },
+      { who: "Spear 1 Eos", text: "복귀하지. 이드리스?" },
       {
         who: "Iscariotes 1 Idris",
         text: "하하,하,하핫! 저사람은, 언제나...언제나... 저희에게 놀라움을 선사하시는군요!!",
