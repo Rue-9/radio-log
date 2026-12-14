@@ -382,7 +382,7 @@ const MISSIONS = [
       },
       { who: "Spear 1 Eos", text: "결국 끝내버릴 수 밖에 없는 건가." },
       {
-        who: "Iscariotes1 Idris",
+        who: "Iscariotes 1 Idris",
         text: "스피어 비행대, 이 쪽은 이스칼리옷 1.",
       },
       { who: "???", text: "(레이저 발포음)" },
