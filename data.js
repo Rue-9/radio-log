@@ -42,7 +42,7 @@ const MISSIONS = [
       },
       {
         who: "RAIN 1 BadDream ",
-        text: "뭐, 걱정말라고. 샌님의 뒷바라지는 익숙하니까",
+        text: "뭐, 걱정말라고. 샌님의 뒷바라지는 익숙하니까.",
       },
       {
         who: "RAIN 1 BadDream ",
